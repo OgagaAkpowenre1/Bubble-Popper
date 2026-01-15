@@ -1,0 +1,17 @@
+# --- Godot 3.x Generated Folders ---
+.import/
+.mono/
+
+# --- User-Specific Files (Private settings) ---
+*.user
+*.godot.editor
+.directory
+
+# --- Build/Export Folders ---
+# If you create these folders to export your game, Git will ignore them
+bin/
+export/
+
+# --- Other OS/Editor clutter ---
+.DS_Store
+desktop.ini

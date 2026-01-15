@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Assets/Basic Font.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Scenes/HUD Scene/HUD.gd" type="Script" id=2]
+[ext_resource path="res://Assets/Score Font.tres" type="DynamicFont" id=3]
+
+[sub_resource type="InputEventAction" id=1]
+action = "start_game"
+
+[sub_resource type="ShortCut" id=2]
+shortcut = SubResource( 1 )
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource( 2 )
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -133.0
+margin_bottom = 68.0
+custom_fonts/font = ExtResource( 3 )
+text = "Scr: 0"
+align = 2
+
+[node name="Message" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -241.0
+margin_top = -45.5
+margin_right = 241.0
+margin_bottom = 45.5
+custom_fonts/font = ExtResource( 1 )
+text = "Bubble Popper"
+align = 1
+valign = 1
+
+[node name="StartButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 0.797
+anchor_right = 0.5
+anchor_bottom = 0.797
+margin_left = -108.0
+margin_top = -48.84
+margin_right = 101.0
+margin_bottom = 48.16
+custom_fonts/font = ExtResource( 1 )
+shortcut = SubResource( 2 )
+text = "Start"
+
+[node name="LivesLabel" type="Label" parent="."]
+margin_right = 121.0
+margin_bottom = 46.0
+custom_fonts/font = ExtResource( 3 )
+text = "Lives: 3"
+
+[node name="MessageTimer" type="Timer" parent="."]
+
+[node name="HighScoreLabel" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -109.0
+margin_right = 109.0
+margin_bottom = 46.0
+custom_fonts/font = ExtResource( 3 )
+text = "HiScr: 0"
+align = 1
+
+[node name="RstHiScrButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -147.0
+margin_top = -74.0
+margin_right = 147.0
+custom_fonts/font = ExtResource( 1 )
+text = "Reset HiScr"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
+[connection signal="pressed" from="RstHiScrButton" to="." method="_on_RstHiScrButton_pressed"]
